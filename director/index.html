@@ -266,6 +266,22 @@ details .a{padding:0 0 16px;font-size:13.5px;color:var(--ink-soft);line-height:1
 .dir .clist li::before{display:none}
 .clist li b{display:block;font-size:14.5px;color:var(--ink)}
 .clist li span{font-size:12.5px;color:var(--ink-soft)}
+.hphoto{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;margin:16px 0 18px;display:block}
+.who{display:flex;align-items:center;gap:14px;margin:4px 0 18px}
+.who img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 18%;border:1px solid var(--line)}
+.who b{display:block;font-family:var(--f-display);font-size:17px}
+.who span{font-size:12.5px;color:var(--ink-soft)}
+.flow{list-style:none;margin:0;padding:0;counter-reset:fs}
+.flow li{counter-increment:fs;position:relative;padding:13px 0 13px 34px;border-bottom:1px solid var(--line);font-size:14px;line-height:1.6;color:var(--ink-soft)}
+.flow li:last-child{border-bottom:0}
+.flow li::before{content:counter(fs);position:absolute;left:0;top:13px;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);font-size:11.5px;text-align:center;line-height:21px;color:var(--ink);background:#fff}
+.flow li b{display:block;color:var(--ink);font-size:14.5px}
+details.more{margin-top:16px;border:1px solid var(--line);border-radius:12px;background:#fff}
+details.more summary{padding:14px 40px 14px 16px;font-size:14px}
+details.more summary::after{right:18px;top:20px}
+details.more .in{padding:0 16px 10px}
+details.more h3{font-size:12px;letter-spacing:.12em;color:var(--ink-soft);margin:14px 0 2px;font-weight:600}
+.cap{font-size:11.5px;color:var(--ink-soft);text-align:center;margin:-10px 0 0}
 .biz a{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:12px;margin-bottom:9px;background:#fff}
 .biz a b{display:block;font-size:15px}
 .biz a span{font-size:12.5px;color:var(--ink-soft)}
@@ -283,7 +299,7 @@ details .a{padding:0 0 16px;font-size:13.5px;color:var(--ink-soft);line-height:1
   "url": "https://drbeautylab.co.kr/director/",
   "image": "https://drbeautylab.co.kr/assets/director-profile.webp",
   "jobTitle": "닥터뷰티랩 대표원장 · 뷰티전공 대학교수",
-  "description": "서경대학교 미용예술학 학사·석사·박사. 뷰티전공 대학교수, 미용 경력 15년차. 미용사(종합) 국가 면허, 대한민국 국회 뷰티 최우수지도자 표창 4회, 퍼스널컬러·화장품 분야 학술 논문 다수(KCI 등재 포함). SMP 강사 자격증을 보유하고 수강생에게 SMP를 직접 교육하고 있으며, 닥터뷰티랩의 모든 눈썹 반영구·두피문신 시술을 직접 진행합니다.",
+  "description": "서경대학교 미용예술학 학사·석사·박사. 뷰티전공 대학교수, 미용 경력 15년차. 미용사(종합) 국가 면허, 대한민국 국회 뷰티 최우수지도자 표창 4회, 퍼스널컬러·화장품 분야 학술 논문 다수(KCI 등재 포함). SMP 강사 자격증을 보유하고 수강생에게 SMP를 직접 교육하고 있으며, 국제 뷰티 대회 심사위원으로 활동하고, 탈모 관리 전문 브랜드에서 두피 상담·관리를 했습니다. 얼굴 골격과 피부톤을 진단해 눈썹과 헤어라인을 디자인하며, 닥터뷰티랩의 모든 눈썹 반영구·두피문신 시술을 직접 진행합니다.",
   "alumniOf": {
     "@type": "CollegeOrUniversity",
     "name": "서경대학교"
@@ -343,46 +359,69 @@ details .a{padding:0 0 16px;font-size:13.5px;color:var(--ink-soft);line-height:1
   <header class="hero" style="padding-bottom:6px">
     <a href="/" class="brand" style="display:block">Dr. Beauty Lab<span>MAGOK · SEOUL</span></a>
     <nav class="gnb"><a href="/">홈</a><a href="/brow/">눈썹</a><a href="/scalp/">두피</a></nav>
-    <img class="dphoto" src="/assets/director-profile.webp" alt="닥터뷰티랩 대표원장 박현정" width="720" height="964">
-    <div class="eyebrow">DIRECTOR · Park Hyunjeong</div>
-    <h1>대표원장 <em>박현정</em></h1>
-    <p class="sub">미용예술학 박사 · 뷰티전공 대학교수<br>닥터뷰티랩 · 당신을 그리다 대표</p>
+    <img class="hphoto" src="/assets/shop-entrance.webp" alt="닥터뷰티랩 마곡 매장 입구와 대표원장 상장·학위논문 전시 벽" width="1280" height="720">
+    <div class="eyebrow">DIRECTOR</div>
+    <h1>직접 진단하고, 직접 시술하고,<br><em>직접 가르칩니다</em></h1>
+    <p class="sub">닥터뷰티랩 대표원장 박현정 (Park Hyunjeong)<br>미용예술학 박사 · 뷰티전공 대학교수</p>
   </header>
 
   <section>
-    <p class="lbl">PROFILE</p>
-    <h2>학력과 자격</h2>
-    <ul class="clist">
-      <li><b>서경대학교 미용예술학 학사·석사·박사</b><span>미용예술학 박사</span></li>
-      <li><b>뷰티전공 대학교수</b><span>미용 전공 학생 강의</span></li>
-      <li><b>미용사(종합) 국가 면허</b></li>
-      <li><b>대한민국 국회 뷰티 최우수지도자 표창 4회</b></li>
-      <li><b>퍼스널컬러·화장품 분야 학술 논문 다수</b><span>KCI 등재 논문 포함</span></li>
-      <li><b>미용 경력 15년차</b><span>헤어·메이크업·퍼스널컬러·반영구</span></li>
-    </ul>
+    <p class="lbl">HOW WE WORK</p>
+    <h2>눈썹도 두피도<br><em>얼굴을 먼저 봅니다</em></h2>
+    <ol class="flow">
+      <li><b>골격과 피부톤 진단</b>퍼스널컬러·얼굴 골격 진단을 해온 대표원장이 얼굴 골격과 피부톤을 먼저 보고 눈썹 모양과 헤어라인을 정합니다.</li>
+      <li><b>색소는 피부톤에 맞춰 직접 조합</b>시간이 지나도 새빨갛거나 새파랗게 남는 잔흔이 생기지 않도록 색소와 시술 깊이를 조절합니다.</li>
+      <li><b>다시 시술할 수 있게, 안전하게</b>나중에 리터치나 재시술을 해도 부담이 없는 상태가 되도록 시술합니다.</li>
+      <li><b>위생은 손님 눈앞에서</b>일회용품은 손님 눈앞에서 개봉하고, 안전 인증받은 색소만 사용합니다. 모든 시술은 대표원장이 직접 진행합니다.</li>
+    </ol>
   </section>
 
   <section class="dir">
-    <p class="lbl">SMP · 반영구</p>
-    <h2>두피문신·눈썹 반영구<br><em>직접 시술하고, 직접 가르칩니다</em></h2>
+    <p class="lbl">DIRECTOR</p>
+    <div class="who">
+      <img src="/assets/director-profile.webp" alt="닥터뷰티랩 대표원장 박현정" width="720" height="964" loading="lazy">
+      <div><b>대표원장 박현정</b><span>닥터뷰티랩 · 당신을 그리다 대표</span></div>
+    </div>
     <ul class="clist">
-      <li><b>SMP 강사 자격증 보유</b></li>
-      <li><b>수강생 SMP 교육 중</b><span>매장에서 수강생에게 두피문신을 직접 가르치고 있습니다</span></li>
-      <li><b>문신사 국가자격 대비 교육 준비 중</b></li>
-      <li><b>모든 시술 대표원장 직접 진행</b><span>상담부터 마무리까지, 하루 3명만 받습니다</span></li>
-      <li><b>위생 원칙</b><span>일회용품은 손님 눈앞에서 개봉하고, 안전 인증받은 색소만 사용합니다</span></li>
+      <li><b>미용예술학 박사 · 뷰티전공 대학교수</b></li>
+      <li><b>SMP 강사 자격증 보유 · 수강생 직접 교육</b></li>
+      <li><b>국제대회 심사위원 · 국회 표창 4회</b></li>
     </ul>
+
+    <details class="more">
+      <summary>이력 더보기</summary>
+      <div class="in">
+        <h3>학력</h3>
+        <ul class="clist">
+          <li><b>서경대학교 미용예술학 학사·석사·박사</b></li>
+          <li><b>퍼스널컬러·화장품 분야 학술 논문 다수</b><span>KCI 등재 논문 포함</span></li>
+        </ul>
+        <h3>두피·반영구</h3>
+        <ul class="clist">
+          <li><b>탈모 관리 전문 브랜드 W사 두피 상담·관리 경력</b></li>
+          <li><b>SMP 강사 자격증 보유 · 수강생 SMP 교육</b></li>
+          <li><b>문신사 국가자격 대비 교육 준비 중</b><span><a href="https://onepass.drbeautylab.co.kr/">닥터뷰티랩 합격연구소</a> 운영</span></li>
+        </ul>
+        <h3>이미지 컨설팅·메이크업</h3>
+        <ul class="clist">
+          <li><b>2016년부터 퍼스널컬러·얼굴 골격 진단 '당신을 그리다' 운영</b></li>
+          <li><b>현역 메이크업 아티스트</b><span>KRYOLAN Global Make Up Artist</span></li>
+        </ul>
+        <h3>자격·수상</h3>
+        <ul class="clist">
+          <li><b>미용사(종합) 국가 면허</b></li>
+          <li><b>국제 뷰티 대회 심사위원 · 심사위원 자격 보유</b></li>
+          <li><b>대한민국 국회 뷰티 최우수지도자 표창 4회</b></li>
+        </ul>
+      </div>
+    </details>
   </section>
 
   <section>
-    <p class="lbl">IMAGE CONSULTING</p>
-    <h2>얼굴을 분석하는 사람이<br><em>눈썹과 헤어라인을 디자인합니다</em></h2>
-    <p class="sm" style="font-size:14px">2016년부터 1:1 퍼스널컬러·이미지 컨설팅 '당신을 그리다'를 운영해 온 퍼스널컬러 1세대 컨설턴트입니다. 얼굴형과 이목구비 균형, 피부톤을 먼저 보고 눈썹과 헤어라인을 디자인합니다.</p>
-    <ul class="clist" style="margin-top:12px">
-      <li><b>KRYOLAN Global Make Up Artist</b></li>
-      <li><b>퍼스널컬러 컨설턴트 강사 자격증</b></li>
-      <li><b>국제 뷰티 심사위원 1급</b></li>
-    </ul>
+    <p class="lbl">IN STORE</p>
+    <h2>매장에 그대로<br><em>전시돼 있어요</em></h2>
+    <img class="hphoto" src="/assets/award-wall.webp" alt="닥터뷰티랩 매장에 전시된 대표원장 박현정의 임명장·표창장·학위논문·트로피" width="1280" height="720" loading="lazy">
+    <p class="cap">임명장·표창장·학위논문·트로피 — 방문하시면 직접 보실 수 있어요</p>
   </section>
 
   <section class="dir biz">
