@@ -267,6 +267,7 @@ details .a{padding:0 0 16px;font-size:13.5px;color:var(--ink-soft);line-height:1
 .clist li b{display:block;font-size:14.5px;color:var(--ink)}
 .clist li span{font-size:12.5px;color:var(--ink-soft)}
 .hphoto{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;margin:16px 0 18px;display:block}
+.pphoto{width:62%;max-width:300px;aspect-ratio:3/4;object-fit:cover;object-position:50% 20%;border-radius:16px;margin:18px auto 16px;display:block}
 .who{display:flex;align-items:center;gap:14px;margin:4px 0 18px}
 .who img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 18%;border:1px solid var(--line)}
 .who b{display:block;font-family:var(--f-display);font-size:17px}
@@ -299,7 +300,7 @@ details.more h3{font-size:12px;letter-spacing:.12em;color:var(--ink-soft);margin
   "url": "https://drbeautylab.co.kr/director/",
   "image": "https://drbeautylab.co.kr/assets/director-profile.webp",
   "jobTitle": "닥터뷰티랩 대표원장 · 뷰티전공 대학교수",
-  "description": "서경대학교 미용예술학 학사·석사·박사. 뷰티전공 대학교수, 미용 경력 15년차. 미용사(종합) 국가 면허, 대한민국 국회 뷰티 최우수지도자 표창 4회, 퍼스널컬러·화장품 분야 학술 논문 다수(KCI 등재 포함). SMP 강사 자격증을 보유하고 수강생에게 SMP를 직접 교육하고 있으며, 국제 뷰티 대회 심사위원으로 활동하고, 탈모 관리 전문 브랜드에서 두피 상담·관리를 했습니다. 얼굴 골격과 피부톤을 진단해 눈썹과 헤어라인을 디자인하며, 닥터뷰티랩의 모든 눈썹 반영구·두피문신 시술을 직접 진행합니다.",
+  "description": "서경대학교 미용예술학 학사·석사·박사. 뷰티전공 대학교수, 미용 경력 15년차. 미용사(종합) 국가 면허, 대한민국 국회 뷰티 최우수지도자 표창 4회, 퍼스널컬러·화장품 분야 학술 논문 다수(KCI 등재 포함). SMP 강사 자격증을 보유하고 수강생에게 SMP를 직접 교육하고 있으며, 국제 뷰티 대회 심사위원으로 활동하고, 탈모 관리 전문 브랜드에서 두피 상담·관리를 했습니다. 얼굴 골격과 피부톤을 진단해 눈썹과 헤어라인을 디자인하며, 닥터뷰티랩의 모든 눈썹문신(반영구)·두피문신(SMP) 시술을 직접 진행합니다.",
   "alumniOf": {
     "@type": "CollegeOrUniversity",
     "name": "서경대학교"
@@ -336,6 +337,7 @@ details.more h3{font-size:12px;letter-spacing:.12em;color:var(--ink-soft);margin
   "memberOf": {"@type": "OrganizationRole", "memberOf": {"@type": "Organization", "name": "한국뷰티정책연구학회", "alternateName": ["KABP", "Korea Association of Beauty Policy Research"]}, "roleName": "반영구화장 분과위원", "startDate": "2022-04-05"},
   "knowsAbout": [
     "눈썹 반영구",
+    "눈썹 반영구 문신",
     "눈썹문신",
     "두피문신",
     "두피커버",
@@ -620,7 +622,7 @@ details.more h3{font-size:12px;letter-spacing:.12em;color:var(--ink-soft);margin
   <header class="hero" style="padding-bottom:6px">
     <a href="/" class="brand" style="display:block">Dr. Beauty Lab<span>MAGOK · SEOUL</span></a>
     <nav class="gnb"><a href="/">홈</a><a href="/brow/">눈썹</a><a href="/scalp/">두피</a></nav>
-    <img class="hphoto" src="/assets/shop-entrance.webp" alt="닥터뷰티랩 마곡 매장 입구와 대표원장 상장·학위논문 전시 벽" width="1280" height="720">
+    <img class="pphoto" src="/assets/director-profile.webp" alt="닥터뷰티랩 대표원장 박현정" width="720" height="964">
     <div class="eyebrow">DIRECTOR</div>
     <h1>직접 진단하고, 직접 시술하고,<br><em>직접 가르칩니다</em></h1>
     <p class="sub">닥터뷰티랩 대표원장 박현정 (Park Hyunjeong)<br>미용예술학 박사 · 뷰티전공 대학교수</p>
@@ -640,7 +642,6 @@ details.more h3{font-size:12px;letter-spacing:.12em;color:var(--ink-soft);margin
   <section class="dir">
     <p class="lbl">DIRECTOR</p>
     <div class="who">
-      <img src="/assets/director-profile.webp" alt="닥터뷰티랩 대표원장 박현정" width="720" height="964" loading="lazy">
       <div><b>대표원장 박현정</b><span>닥터뷰티랩 · 당신을 그리다 대표</span></div>
     </div>
     <ul class="clist">
@@ -691,9 +692,9 @@ details.more h3{font-size:12px;letter-spacing:.12em;color:var(--ink-soft);margin
   <section class="dir biz">
     <p class="lbl">BRANDS</p>
     <h2>운영하는 곳</h2>
-    <a href="/"><b>닥터뷰티랩</b><span>마곡 눈썹 반영구 · 두피문신(SMP)</span></a>
+    <a href="/"><b>닥터뷰티랩</b><span>마곡 눈썹문신(반영구) · 두피문신(SMP)</span></a>
     <a href="https://drawyourlife.co.kr/" target="_blank" rel="noopener"><b>당신을 그리다</b><span>퍼스널컬러 · 이미지 컨설팅</span></a>
-    <a href="https://onepass.drbeautylab.co.kr/" target="_blank" rel="noopener"><b>닥터뷰티랩 합격연구소</b><span>미용사 국가자격 필기 대비</span></a>
+    <a href="https://onepass.drbeautylab.co.kr/" target="_blank" rel="noopener"><b>닥터뷰티랩 합격연구소</b><span>미용사 · 문신사 국가자격 필기 대비</span></a>
   </section>
 
   <section class="final">
