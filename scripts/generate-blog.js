@@ -46,7 +46,7 @@ const LANG = {
         how: 'How does Dr. Beauty Lab do it?', back: '← All columns', home: 'Home', more: 'Related columns',
         listTitle: 'Columns', empty: 'No posts yet.', intro: 'About Dr. Beauty Lab', writer: 'Written by',
         book: 'Message us on Instagram', homePath: '/en/',
-        write: 'Write in English, for travelers visiting Seoul who ask an AI in English. Translate the Korean business information accurately and add nothing that is not in it. Use the terms "eyebrow semi-permanent makeup" and "scalp micropigmentation (SMP)". Translate brow styles as: 결 브로우 = "hair stroke brows", 음영 브로우 = "powder (shading) brows", 결+음영 브로우 = "combination brows". Write the director as "Director Park Hyunjung" and her degree as "Ph.D. in Beauty Arts".' }
+        write: 'Write in English, for travelers visiting Seoul who ask an AI in English. Translate the Korean business information accurately and add nothing that is not in it. Use the terms "eyebrow semi-permanent makeup" and "scalp micropigmentation (SMP)". Translate brow styles as: 결 브로우 = "hair stroke brows", 음영 브로우 = "powder (shading) brows", 결+음영 브로우 = "combination brows". Write the director as "Director Park Hyunjeong" and her degree as "Ph.D. in Beauty Arts".' }
 };
 const IG_URL = 'https://www.instagram.com/dr.beautylab';
 
@@ -256,7 +256,7 @@ function directorSchema(config, base) {
     '@type': 'Person',
     '@id': base + '/#director',
     name: config.authorName || config.siteName,
-    alternateName: 'Park Hyunjung',
+    alternateName: 'Park Hyunjeong',
     jobTitle: '대표원장 · 미용예술학 박사 · 뷰티전공 대학교수',
     description: config.authorLine || undefined,
     alumniOf: { '@type': 'CollegeOrUniversity', name: '서경대학교' },
@@ -398,7 +398,7 @@ ${post.bodyHtml}
 <section class="author">
 <b>${L.intro}</b>
 <p>${esc(intro)}</p>
-<b>${L.writer} · ${lang === 'ja' ? 'パク・ヒョンジョン（代表院長）' : lang === 'en' ? 'Park Hyunjung, Director' : esc(config.authorName || config.siteName)}</b>
+<b>${L.writer} · ${lang === 'ja' ? 'パク・ヒョンジョン（代表院長）' : lang === 'en' ? 'Park Hyunjeong, Director' : esc(config.authorName || config.siteName)}</b>
 ${lang === 'ko' ? esc(config.authorLine || '') : ''}
 </section>
 <div class="cta">
