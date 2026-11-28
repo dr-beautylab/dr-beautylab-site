@@ -264,7 +264,7 @@ function directorSchema(config, base) {
     hasCredential: [{ '@type': 'EducationalOccupationalCredential', credentialCategory: 'degree', name: '미용예술학 박사' }],
     knowsAbout: ['반영구 화장', '두피문신', '퍼스널컬러', '이미지 컨설팅', '메이크업'],
     worksFor: { '@id': base + '/#business' },
-    url: base + '/'
+    url: base + '/director/'
   };
 }
 
@@ -398,7 +398,7 @@ ${post.bodyHtml}
 <section class="author">
 <b>${L.intro}</b>
 <p>${esc(intro)}</p>
-<b>${L.writer} · ${lang === 'ja' ? 'パク・ヒョンジョン（代表院長）' : lang === 'en' ? 'Park Hyunjeong, Director' : esc(config.authorName || config.siteName)}</b>
+<b>${L.writer} · <a href="/director/">${lang === 'ja' ? 'パク・ヒョンジョン（代表院長）' : lang === 'en' ? 'Park Hyunjeong, Director' : esc(config.authorName || config.siteName)}</a></b>
 ${lang === 'ko' ? esc(config.authorLine || '') : ''}
 </section>
 <div class="cta">
