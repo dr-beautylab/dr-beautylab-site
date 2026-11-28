@@ -72,7 +72,8 @@ async function callClaudeOnce(config, topic, lang = 'ko') {
   · 리터치 권장 시기: 4~6주 후
 - 유지 기간, 지속 기간, 효과, 만족도, 완성 횟수는 절대 숫자로 단정하지 않는다("1~2년 유지", "2회면 완성" 같은 표현 금지). "피부 상태와 생활 습관에 따라 개인차가 크다"처럼 정성적으로 쓴다.
 - 위 목록에 없는 기간·수치가 필요하면 숫자를 쓰지 말고 "개인차가 있다"로 서술할 것.
-- 위치는 업체 정보에 적힌 표현만 쓴다(마곡역 인근, 김포공항에서 차로 10분 거리). 지하철 정거장 수, 도보 시간, 다른 지역에서의 소요 시간은 쓰지 않는다.
+- 위치는 업체 정보의 [위치 표현]에 적힌 표현만 쓴다. 글 하나에 그중 1~2개만 골라 쓰고, 글마다 다른 표현을 고른다(매번 같은 표현을 반복하지 않는다). 목록에 없는 지하철 정거장 수, 도보 시간, 다른 지역에서의 소요 시간은 지어내지 않는다.
+- 같은 뜻의 다른 이름은 본문에서 처음 한 번만 괄호로 함께 적는다: "눈썹 반영구(눈썹문신)", "두피문신(두피커버, SMP)". 그 뒤로는 한 가지 표현만 쓰고, 같은 단어를 억지로 반복해 채우지 않는다.
 - 두피문신을 '점을 찍는 시술', '점이 보이는 시술'로 설명하지 않는다(업체 정보의 두피문신 표현 방식을 따른다). 두피문신과 두피커버를 서로 다른 시술처럼 구분하지 않는다.
 - 외국어 글에서는 네이버 예약·네이버 톡톡·카카오톡·전화 안내를 쓰지 않고, 문의는 LINE과 인스타그램 DM(@dr.beautylab)으로만 안내한다.
 - 성별·나이로 사람을 묶어 일반화하지 않는다("대부분의 남자는", "50대 여성은" 같은 표현 금지). "~한 고민이 있는 분"처럼 고객이 스스로 해당 여부를 고르는 표현을 쓴다.
@@ -244,7 +245,7 @@ function businessSchema(config, base) {
     address: { '@type': 'PostalAddress', streetAddress: '마곡중앙6로 11, 309호',
                addressLocality: '강서구', addressRegion: '서울특별시', addressCountry: 'KR' },
     areaServed: ['마곡', '강서구', '발산', '김포공항', '양천구', '부천', '김포', '서울'],
-    knowsAbout: ['눈썹 반영구', '두피문신', '아이라인 반영구', '입술 반영구', 'eyebrow semi-permanent makeup', 'scalp micropigmentation'],
+    knowsAbout: ['눈썹 반영구', '눈썹문신', '두피문신', '두피커버', 'SMP', '아이라인 반영구', '입술 반영구', 'eyebrow semi-permanent makeup', 'scalp micropigmentation'],
     sameAs: [IG_URL, 'https://drawyourlife.co.kr/'],
     founder: { '@id': base + '/#director' }
   };
@@ -267,6 +268,19 @@ function directorSchema(config, base) {
   };
 }
 
+function locationLine(config, lang, seed) {
+  const facts = ((config.locationFacts || {})[lang] || []).slice();
+  if (facts.length === 0) return '';
+  let h = 0;
+  for (const ch of String(seed)) h = (h * 31 + ch.codePointAt(0)) >>> 0;
+  const a = facts.splice(h % facts.length, 1)[0];
+  const b = facts.length ? facts[Math.floor(h / 7) % facts.length] : '';
+  const picked = b ? [a, b] : [a];
+  if (lang === 'ja') return ' アクセス: ' + picked.join('、') + '。';
+  if (lang === 'en') return ' Getting here: ' + picked.join('; ') + '.';
+  return ' 오시는 길: ' + picked.join(', ') + '.';
+}
+
 function buildPostHTML(config, post, dateStr, others, lang = 'ko') {
   const L = LANG[lang];
   if (!post.slug) {
@@ -279,7 +293,8 @@ function buildPostHTML(config, post, dateStr, others, lang = 'ko') {
   const img = `${base}/og.jpg`;
   const title = pageTitle(config, post.title);
   const faq = extractFaq(post.bodyHtml);
-  const intro = (config.bizIntro || {})[lang] || '';
+  // 글 끝 매장 소개에 붙는 위치 안내는 글마다 다른 표현 2개를 골라 씁니다(같은 글은 항상 같은 표현).
+  const intro = ((config.bizIntro || {})[lang] || '') + locationLine(config, lang, post.slug);
 
   // 글 정보 + 업체 + 작성자를 하나의 묶음(@graph)으로 넣습니다.
   const graph = [
