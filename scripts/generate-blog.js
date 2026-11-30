@@ -465,7 +465,7 @@ function updateSitemap(config, used) {
     { loc: `${base}/brow/`, mod: today },
     { loc: `${base}/scalp/`, mod: today },
     { loc: `${base}/director/`, mod: today },
-    ...['en', 'ja', 'zh-tw'].flatMap(l => ['/', '/brow/', '/scalp/'].map(p => ({ loc: `${base}/${l}${p}`, mod: today }))),
+    ...['en', 'ja', 'zh-tw', 'zh-cn'].flatMap(l => ['/', '/brow/', '/scalp/'].map(p => ({ loc: `${base}/${l}${p}`, mod: today }))),
     { loc: `${base}/blog/`, mod: today },
     ...postUrls('ko', used.posts),
     ...['ja', 'en'].flatMap(l => [{ loc: `${base}/${LANG[l].dir}/`, mod: today }, ...postUrls(l, (fx[l] || {}).posts)])
