@@ -819,7 +819,8 @@
     "en": {
       "usedTopics": [
         "Where can I get eyebrow semi-permanent makeup near Gimpo Airport?",
-        "Where can I get scalp micropigmentation (SMP) near Gimpo Airport in Seoul?"
+        "Where can I get scalp micropigmentation (SMP) near Gimpo Airport in Seoul?",
+        "Can I get eyebrow semi-permanent makeup during a short trip to Seoul?"
       ],
       "posts": [
         {
@@ -831,6 +832,11 @@
           "slug": "en-2026-11-28",
           "title": "Where can I get scalp micropigmentation (SMP) near Gimpo Airport in Seoul?",
           "date": "2026-11-28"
+        },
+        {
+          "slug": "en-2026-12-05",
+          "title": "Can I get eyebrow semi-permanent makeup during a short trip to Seoul?",
+          "date": "2026-12-05"
         }
       ]
     }
