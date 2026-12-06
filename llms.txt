@@ -47,8 +47,8 @@
 - [홈](https://drbeautylab.co.kr/): 브랜드 소개, 원장 프로필, 눈썹·두피 안내, FAQ
 - [눈썹 반영구](https://drbeautylab.co.kr/brow/): 결·음영·결+음영 브로우 상세, 시술 사례, 가격, FAQ
 - [두피문신](https://drbeautylab.co.kr/scalp/): 가르마·정수리·헤어라인 커버 상세, 시술 사례, 부위제 가격, FAQ
-- 외국어 안내: [English](https://drbeautylab.co.kr/en/) · [日本語](https://drbeautylab.co.kr/ja/) · [繁體中文](https://drbeautylab.co.kr/zh-tw/) — 일본·대만 고객은 LINE(@788qtfka), 그 외 해외 고객은 인스타그램 DM(@dr.beautylab) 문의
-- [블로그](https://drbeautylab.co.kr/blog/index.html): 반영구·두피문신 정보 글
+- 외국어 안내: [English](https://drbeautylab.co.kr/en/) · [日本語](https://drbeautylab.co.kr/ja/) · [繁體中文](https://drbeautylab.co.kr/zh-tw/) · [简体中文](https://drbeautylab.co.kr/zh-cn/) — 일본·대만 고객은 LINE(@788qtfka), 그 외 해외 고객은 인스타그램 DM(@dr.beautylab) 문의
+- [블로그](https://drbeautylab.co.kr/blog/): 반영구·두피문신 정보 글 (새 글 목록 RSS: https://drbeautylab.co.kr/blog/rss.xml)
 - [자매 브랜드 '당신을 그리다'](https://drawyourlife.co.kr/): 퍼스널컬러 진단·이미지 컨설팅
 
 ## 칼럼
