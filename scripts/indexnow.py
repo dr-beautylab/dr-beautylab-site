@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""빙(IndexNow)에 바뀐 페이지 주소를 알립니다.
+"""빙·네이버(IndexNow)에 바뀐 페이지 주소를 알립니다.
 사용법:
   python3 scripts/indexnow.py --all            사이트맵의 모든 주소
   python3 scripts/indexnow.py 파일1.html ...   바뀐 파일만
@@ -44,19 +44,24 @@ def main(args):
     body = json.dumps({"host": HOST, "key": KEY,
                        "keyLocation": "https://%s/%s.txt" % (HOST, KEY),
                        "urlList": urls[:10000]}).encode()
+    for endpoint in ("https://api.indexnow.org/indexnow", "https://searchadvisor.naver.com/indexnow"):
+        send(endpoint, body, urls)
+
+def send(endpoint, body, urls):
+    name = "네이버" if "naver" in endpoint else "빙"
     for attempt in range(3):
         try:
-            req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body,
-                headers={"Content-Type": "application/json; charset=utf-8"})
+            req = urllib.request.Request(endpoint, data=body,
+                headers={"Content-Type": "application/json; charset=utf-8", "User-Agent": "indexnow-notify"})
             with urllib.request.urlopen(req, timeout=30) as r:
-                print("IndexNow 응답 %s, 주소 %d개" % (r.status, len(urls)))
+                print("%s IndexNow 응답 %s, 주소 %d개" % (name, r.status, len(urls)))
                 for u in urls[:20]: print("  ", u)
                 return
         except urllib.error.HTTPError as e:
-            print("IndexNow 오류 %s: %s" % (e.code, e.read()[:300]))
+            print("%s IndexNow 오류 %s: %s" % (name, e.code, e.read()[:300]))
             if e.code in (400, 403, 422): break  # 고쳐야 하는 오류는 재시도 안 함
         except Exception as e:
-            print("연결 실패:", e)
+            print(name, "연결 실패:", e)
         time.sleep(20)
     # 알림 실패해도 사이트 배포에는 영향 없도록 성공으로 끝냄
 

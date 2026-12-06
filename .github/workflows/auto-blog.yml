@@ -33,6 +33,9 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: node scripts/generate-blog.js
 
+      - name: 네이버용 새 글 목록(RSS) 만들기
+        run: python3 scripts/rss.py
+
       - name: Commit and push
         run: |
           git config user.name "auto-blog-bot"
@@ -49,7 +52,7 @@ jobs:
           done
           git push
 
-      - name: 빙에 새 글 알리기 (IndexNow)
+      - name: 빙·네이버에 새 글 알리기 (IndexNow)
         if: success()
         continue-on-error: true
         run: |
