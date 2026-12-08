@@ -52,8 +52,7 @@
     "at": "2026-12-05T10:01:47.507Z"
   },
   "onepass/2026-12-08-1900_quiz-g-062": {
-    "error": "인스타 응답 오류: {\"message\":\"An unexpected error has occurred. Please retry your request later.\",\"code\":2,\"type\":\"OAuthException\",\"is_transient\":true,\"fbtrace_id\":\"ArYjTpqofkf6RR4SSJQIQ_C\"}",
-    "at": "2026-12-08T10:02:01.639Z",
-    "tries": 1
+    "id": "17921978709495070",
+    "at": "2026-12-08T11:01:43.257Z"
   }
 }
