@@ -430,7 +430,7 @@ function updateBlogIndex(config, posts, lang = 'ko') {
   const base = (config.siteUrl || '').replace(/\/$/, '');
   const desc = (config.bizIntro || {})[lang] || `${config.siteName} ${L.listTitle}`;
   const items = posts.map(p => `
-    <a href="posts/${encodeURIComponent(p.slug)}" style="display:block;padding:16px 0;border-bottom:1px solid ${t.line};text-decoration:none;color:${t.ink};">
+    <a href="/${L.dir}/posts/${encodeURIComponent(p.slug)}" style="display:block;padding:16px 0;border-bottom:1px solid ${t.line};text-decoration:none;color:${t.ink};">
       <div style="font-size:15px;font-weight:700;margin-bottom:4px;">${esc(p.title)}</div>
       <div style="font-size:12px;color:${t.inkSoft};">${p.date}</div>
     </a>`).reverse().join('');
