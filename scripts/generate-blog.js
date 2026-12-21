@@ -69,6 +69,7 @@ async function callClaudeOnce(config, topic, lang = 'ko') {
   · 각질(딱지)이 자연스럽게 떨어지는 시기: 시술 후 4~7일
   · 리터치 시기: 시술 후 4~8주
   이 두 가지 외의 경과 기간(색소 정착, 색상 안정화 등)은 숫자로 쓰지 않는다. "3~7일", "7~14일", "3~4주", "4~6주" 같은 다른 숫자는 쓰지 않는다.
+  단, 업체 정보의 [두피문신 전후 관리 기준]에 적힌 숫자(약 24시간, 최소 3주, 최소 일주일, 최소 4주)는 두피문신 전후 관리가 주제인 글에서 적힌 그대로 쓴다.
 - 유지 기간, 지속 기간, 효과, 만족도, 완성 횟수는 절대 숫자로 단정하지 않는다("1~2년 유지", "2회면 완성" 같은 표현 금지). "피부 상태와 생활 습관에 따라 개인차가 크다"처럼 정성적으로 쓴다.
 - 위 목록에 없는 기간·수치가 필요하면 숫자를 쓰지 말고 "개인차가 있다"로 서술할 것.
 - 위치는 업체 정보의 [위치 표현]에 적힌 표현만 쓴다. 글 하나에 그중 1~2개만 골라 쓰고, 글마다 다른 표현을 고른다(매번 같은 표현을 반복하지 않는다). 목록에 없는 지하철 정거장 수, 도보 시간, 다른 지역에서의 소요 시간은 지어내지 않는다.
@@ -496,10 +497,10 @@ ${urls.map(u => `  <url><loc>${u.loc}</loc><lastmod>${u.mod}</lastmod></url>`).j
 }
 
 // 발행 일정 (한국시간 요일 기준)
-//  - 한국어: 주 3편(월·수·금). 금요일은 지역 주제, 월·수는 눈썹·두피를 번갈아. 승인된 실제 사례가 있으면 요일과 상관없이 1편.
-//  - 일본어: 수요일 1편 / 영어: 토요일 1편.
+//  - 한국어: 주 3편(월·수·금). 금요일은 지역 주제, 월·수는 두피 2편에 눈썹 1편 비율(두피 글이 적어 2026-12-21부터 두피 비중을 올림). 승인된 실제 사례가 있으면 요일과 상관없이 1편.
+//  - 일본어: 수·일요일 1편씩 / 영어: 화·토요일 1편씩 (2026-12-21부터 주 2편).
 const LOCAL_DAYS = [2, 5];
-const FOREIGN_DAYS = { ja: 3, en: 6 };
+const FOREIGN_DAYS = { ja: [3, 0], en: [6, 2] };
 
 function kstNow() { return new Date(Date.now() + 9 * 3600 * 1000); }
 
@@ -507,11 +508,12 @@ function pickKoTopic(config, used) {
   const usedSet = new Set(used.usedTopics || []);
   const left = k => (config[k] || []).filter(t => !usedSet.has(t));
   const day = kstNow().getUTCDay();
-  const lastCat = [...(used.posts || [])].reverse().find(p => p.cat && p.cat !== 'local');
+  const recent = [...(used.posts || [])].reverse().filter(p => p.cat === 'brow' || p.cat === 'scalp').slice(0, 2).map(p => p.cat);
   let order;
   if (LOCAL_DAYS.includes(day)) order = ['topicsLocal', 'topicsBrow', 'topicsScalp'];
-  else if (lastCat && lastCat.cat === 'brow') order = ['topicsScalp', 'topicsBrow', 'topicsLocal'];
-  else order = ['topicsBrow', 'topicsScalp', 'topicsLocal'];
+  // 두피 2편 뒤에 눈썹 1편: 최근 두 편이 모두 두피일 때만 눈썹 차례
+  else if (recent.length === 2 && recent[0] === 'scalp' && recent[1] === 'scalp') order = ['topicsBrow', 'topicsScalp', 'topicsLocal'];
+  else order = ['topicsScalp', 'topicsBrow', 'topicsLocal'];
   for (const k of order) {
     const l = left(k);
     if (l.length) return { topic: l[0], cat: k.replace('topics', '').toLowerCase() };
@@ -577,7 +579,7 @@ async function main() {
 
   // 2) 외국어 (정해진 요일에만)
   for (const lang of ['ja', 'en']) {
-    if (!force && day !== FOREIGN_DAYS[lang]) continue;
+    if (!force && !FOREIGN_DAYS[lang].includes(day)) continue;
     const store = used.foreign[lang];
     if (!force && store.posts.some(p => p.date === todayStr)) continue;
     const key = lang === 'ja' ? 'topicsJa' : 'topicsEn';
