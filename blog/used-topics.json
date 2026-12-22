@@ -883,7 +883,8 @@
         "Where can I get scalp micropigmentation (SMP) near Gimpo Airport in Seoul?",
         "Can I get eyebrow semi-permanent makeup during a short trip to Seoul?",
         "What is Dr. Beauty Lab in Magok, Seoul?",
-        "What makes Korean eyebrow semi-permanent makeup look natural?"
+        "What makes Korean eyebrow semi-permanent makeup look natural?",
+        "Does scalp micropigmentation look natural?"
       ],
       "posts": [
         {
@@ -910,6 +911,11 @@
           "slug": "en-2026-12-19",
           "title": "What makes Korean eyebrow semi-permanent makeup look natural?",
           "date": "2026-12-19"
+        },
+        {
+          "slug": "en-2026-12-22",
+          "title": "Does Scalp Micropigmentation Look Natural?",
+          "date": "2026-12-22"
         }
       ]
     }
