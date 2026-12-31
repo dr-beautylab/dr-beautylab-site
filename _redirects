@@ -1,1 +1,11 @@
 /posts/* /blog/posts/:splat 301
+/scripts/* / 302
+/.github/* / 302
+/blog/config.json / 302
+/blog/used-topics.json / 302
+/ig/post.mjs / 302
+/ig/accounts.json / 302
+/ig/posted.json / 302
+/ig/README.md / 302
+/ig/tools/* / 302
+/ig/docs/* / 302

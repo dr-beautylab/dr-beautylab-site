@@ -1,2 +1,5 @@
 /ig/*
   X-Robots-Tag: noindex, nofollow
+/*
+  X-Frame-Options: SAMEORIGIN
+  Strict-Transport-Security: max-age=31536000
