@@ -939,7 +939,8 @@
         "What makes Korean eyebrow semi-permanent makeup look natural?",
         "Does scalp micropigmentation look natural?",
         "How do I book an eyebrow or scalp appointment in Seoul as a foreigner?",
-        "How should I care for semi-permanent eyebrows after flying home?"
+        "How should I care for semi-permanent eyebrows after flying home?",
+        "Can eyebrow color be matched to my personal color?"
       ],
       "posts": [
         {
@@ -981,6 +982,11 @@
           "slug": "en-2026-12-29",
           "title": "How should I care for semi-permanent eyebrows after flying home?",
           "date": "2026-12-29"
+        },
+        {
+          "slug": "en-2027-01-02",
+          "title": "Can Eyebrow Color Be Matched to My Personal Color?",
+          "date": "2027-01-02"
         }
       ]
     }
